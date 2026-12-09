@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Posta 1 Malabars amb mocadors</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and warm, a 30-second lesson for primary pupils at a PE station
+   IDEA a circus poster that comes alive: tent valance on top, stage ring in the middle
+   PICTURE the flat figure doing the trick, drawn large on the stage
+   COLOUR station colour #e4572e leads the valance and progress, circus red accent, warm stage ground; night stage in dark mode
+   TYPE Alfa Slab One titles + Figtree text, big and short
+   LAYOUT phone first, one column filling the screen: valance title, stage, caption, 5-step track, two buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ee,#14162b);--ink:light-dark(#161a36,#f3f1ec);--soft:light-dark(#5b5f7a,#b9bbd0);--g:#e4572e;--red:light-dark(#d1203a,#ff4d63);--stage:light-dark(#fff,#1d2140);--line:light-dark(#eadfce,#2f3458);--chip:light-dark(#f3ebdd,#232849)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;min-height:100svh}
+.wrap{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.head{position:relative;width:100%;background:var(--g);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 16px;margin-bottom:22px}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 50% 0,var(--g) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.hin{max-width:490px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.num{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font:400 32px/1 'Alfa Slab One',serif;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.kick{font:800 14px Figtree,sans-serif;opacity:.92}
+h1{font:400 clamp(25px,7.4vw,34px)/1.05 'Alfa Slab One',Georgia,serif;margin:2px 0 0;text-wrap:balance}
+</style>
+<header class="head"><div class="hin"><div class="num">1</div><div><div class="kick">Posta 1 · Circ cooperatiu</div><h1>Malabars amb mocadors</h1></div></div></header>
+<div class="wrap">
+<style>
+.stage{flex:1 1 auto;min-height:300px;max-height:560px;position:relative;background:var(--stage);border-radius:24px;border:3px solid var(--ink);overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{margin-top:14px;min-height:118px}
+.step{font:800 14px Figtree,sans-serif;color:var(--g)}
+.cap h2{font:400 clamp(24px,6.6vw,30px)/1.1 'Alfa Slab One',Georgia,serif;margin:2px 0 4px}
+.cap p{margin:0;font-size:18px;text-wrap:pretty}
+</style>
+<div class="stage"><svg id="sv" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-label="Animació dels malabars amb mocadors"></svg></div>
+<div class="cap" aria-live="polite"><div class="step" id="st"></div><h2 id="ti"></h2><p id="tx"></p></div>
+<style>
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.track button{appearance:none;border:0;background:var(--chip);color:var(--ink);border-radius:14px;padding:8px 2px 7px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;overflow:hidden;font:800 12px/1.1 Figtree,sans-serif}
+.track b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:400 13px/1 'Alfa Slab One',serif;background:var(--stage);color:var(--ink)}
+.track i{position:absolute;left:0;bottom:0;height:4px;background:var(--g);width:0}
+.track button[aria-current=true]{background:var(--g);color:#fff}
+.track button[aria-current=true] b{background:#fff;color:var(--g)}
+.track button[aria-current=true] i{background:#fff}
+.track button.done i{width:100%}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.ctl button{appearance:none;font:800 16px Figtree,sans-serif;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:16px;min-height:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.ctl button.main{background:var(--ink);color:var(--bg)}
+.ctl svg{width:18px;height:18px;fill:currentColor}
+.track button:focus-visible,.ctl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+html.rec .ctl{display:none}html.rec .head{padding-top:12px;padding-bottom:12px;margin-bottom:20px}html.rec .cap{min-height:104px;margin-top:10px}html.rec .wrap{padding-bottom:22px}html.rec .track button{min-height:54px}
+</style>
+<nav class="track" id="track" aria-label="Passos"></nav>
+<div class="ctl"><button class="main" id="pp"></button><button id="rs"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Des del principi</button></div>
+</div>
+
+<script>
+{
+const S=[{"d": 6, "k": "agafa", "c": "Material", "t": "Agafa els mocadors", "x": "Pinça cada mocador pel mig. Un a cada mà."}, {"d": 6, "k": "senzill", "c": "Senzill", "t": "Senzill: 2 mocadors", "x": "Llança el de la dreta, després el de l'esquerra. Atrapa'ls tots dos!"}, {"d": 6, "k": "truc", "c": "Truc", "t": "El truc", "x": "Llança cap amunt i creuant. Atrapa de dalt a baix. Compta fins a 10!"}, {"d": 6, "k": "complex", "c": "Complex", "t": "Complex: 3 mocadors", "x": "Cascada: llança sempre el que va més avall, dreta i esquerra, sense parar."}, {"d": 6, "k": "final", "c": "Som-hi!", "t": "Som-hi!", "x": "Practica el senzill. Quan et surti 3 cops seguits, prova el complex!"}];
+const T=S.reduce((a,s)=>a+s.d,0),starts=[];let acc=0;S.forEach(s=>{starts.push(acc);acc+=s.d});
+const sv=document.getElementById('sv');
+const C='#e4572e',GROUND=330;
+function fig(x,lift,o={}){const y=GROUND-lift,hy=y-118,hip=y-52,sh=y-96;const k=lift>2?6:2;const sw=o.walk||0,kn=o.bend?13:7;
+ let arms;
+ if(o.hands){const[[lx,ly],[rx,ry]]=o.hands;const el=(hx,hy2,s)=>[x+(hx-x)*.5+s*8,sh+(hy2-sh)*.5+4];const[a1,b1]=el(lx,ly,-1),[a2,b2]=el(rx,ry,1);
+  arms=`<path d="M${x} ${sh} L${a1} ${b1} L${lx} ${ly} M${x} ${sh} L${a2} ${b2} L${rx} ${ry}"/>`}
+ else if(o.up)arms=`<path d="M${x} ${sh} L${x+o.up*24} ${sh-40} M${x} ${sh} L${x-o.up*8} ${sh+30}"/>`;
+ else arms=`<path d="M${x} ${sh} L${x-12} ${hip-6} L${x-22} ${hip+2} M${x} ${sh} L${x+12} ${hip-6} L${x+22} ${hip+2}"/>`;
+ return `<g stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="${x}" cy="${hy}" r="15" fill="var(--stage)"/><path d="M${x} ${hy+15} L${x} ${hip}"/>${arms}<path d="M${x} ${hip} L${x-kn-sw*.4} ${hip+26} L${x-6-sw} ${y-k} M${x} ${hip} L${x+kn+sw*.4} ${hip+26} L${x+6+sw} ${y-k}"/></g>`}
+const floor=`<ellipse cx="150" cy="${GROUND+6}" rx="130" ry="16" fill="var(--line)"/>`;
+const star=(x,y,r)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1)+' '}return `<polygon points="${p}" fill="#f2b134"/>`};
+const Z=a=>`<g transform="translate(150 ${GROUND}) scale(1.5) translate(-150 -${GROUND})">${a}</g>`;
+const tick=(x,y)=>`<circle cx="${x}" cy="${y}" r="24" fill="${C}"/><path d="M${x-11} ${y} l7 8 l15 -16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const lbl=(x1,y1,x2,txt)=>`<path d="M${x1} ${y1} H${x2}" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 4"/><text x="${x2+4}" y="${y1+5}" font-family="Figtree" font-weight="800" font-size="15" fill="var(--red)">${txt}</text>`;
+const note=t=>`<text x="150" y="382" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="16" fill="var(--soft)">${t}</text>`;
+const big=(x,y,n)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Alfa Slab One" font-size="64" fill="${C}">${n}</text>`;
+const head=t=>`<text x="150" y="58" text-anchor="middle" font-family="Alfa Slab One" font-size="28" fill="${C}">${t}</text>`;
+const fin=(lt,extra)=>{const p=Math.min(1,lt/0.8),tw=1+.15*Math.sin(lt*5);let s=Z(fig(124,0,{up:p})+fig(176,0,{up:-p})+(extra?extra(p):''));
+ if(lt>0.8){s+=star(150,92,16*tw)+star(105,110,9/tw)+star(200,105,11*tw)+star(60,150,7/tw)+star(240,150,8*tw)}
+ return s+`<text x="150" y="62" text-anchor="middle" font-family="Alfa Slab One" font-size="34" fill="var(--red)">Som-hi!</text>`};
+const bez=(p0,p1,p2,t)=>[(1-t)**2*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]];
+const COL=[C,'#f2b134','#d1203a'];
+const scarf=(x,y,r,s=1,c=C)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${s})"><path d="M0 -16 Q9 -9 15 0 Q8 7 0 16 Q-8 8 -15 0 Q-8 -8 0 -16Z" fill="${c}" fill-opacity=".9" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><path d="M0 -14 L0 14" stroke="#fff" stroke-width="1.5" opacity=".6"/></g>`;
+const hang=(x,y,r,c=C,s=1)=>`<g transform="translate(${x} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${s})"><path d="M0 0 Q14 10 11 34 Q0 41 -11 34 Q-14 10 0 0Z" fill="${c}" fill-opacity=".9" stroke="${c}" stroke-width="2" stroke-linejoin="round"/></g>`;
+const HAND={R:[174,248],L:[126,248]};
+function juggle(lt,bt,P,objs,air){const b=(lt/bt)%P,lift={R:0,L:0},out=[];
+ objs.forEach((o,i)=>{let last=null;for(const th of o)if(th[0]<=b)last=th;if(!last){const th=o[o.length-1];last=[th[0]-P,th[1]]}
+  const dt=b-last[0],from=last[1],to=from==='R'?'L':'R';
+  if(dt<air){const e=dt/air,A=HAND[from],B=HAND[to],pk=[(A[0]+B[0])/2+(A[0]-B[0])*.15,170],up=.3;let x,y;
+   if(e<up){const q=1-(1-e/up)**2;x=A[0]+(pk[0]-A[0])*q;y=A[1]+(pk[1]-A[1])*q}
+   else{const q=(e-up)/(1-up);x=pk[0]+(B[0]-pk[0])*q+6*Math.sin(q*Math.PI*2);y=pk[1]+(B[1]-pk[1])*q}
+   if(dt<.3)lift[from]=Math.max(lift[from],1-dt/.3);
+   out.push(scarf(x,y,e*160*(from==='R'?-1:1),.85,COL[i]))}
+  else{const H=HAND[to];out.push(hang(H[0],H[1],0,COL[i],.8))}});
+ const hy=h=>HAND[h][1]-16*lift[h];
+ return {s:out.join(''),hands:[[HAND.L[0],hy('L')],[HAND.R[0],hy('R')]]}}
+function draw(k,lt){let s=floor;
+ if(k==='agafa'){const sw=6*Math.sin(lt*3);
+  s+=Z(fig(150,0,{hands:[[126,236],[174,236]]})+hang(126,236,sw,COL[0])+hang(174,236,-sw,COL[1]));
+  if(lt>2)s+=lbl(232,172,252,'pinça');
+  if(lt>3)s+=tick(150,70);
+  s+=note('comença amb 2 mocadors');}
+ if(k==='senzill'){const j=juggle(lt,.55,6,[[[0,'R'],[4,'L']],[[1,'L'],[3,'R']]],1.8);
+  s+=Z(fig(150,0,{hands:j.hands})+j.s);
+  s+=head('Dreta, esquerra');s+=note('llança, llança… i atrapa');}
+ if(k==='truc'){const P=.55,u=(lt%P)/P,n=Math.min(10,Math.floor(lt/P)+1);
+  const A=[100,270],B=[150,-10],D=[200,270];const[x,y]=bez(A,B,D,u);
+  s+=`<path d="M${A} Q${B} ${D}" fill="none" stroke="var(--line)" stroke-width="4" stroke-dasharray="7 7"/>`;
+  s+=`<path d="M78 262 Q100 290 122 262" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="M178 250 Q200 222 222 250" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M200 196 v26 m-8 -9 l8 9 l8 -9" stroke="var(--red)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+=scarf(x,y,u*200-100,1.6);
+  s+=`<text x="100" y="315" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="15" fill="var(--red)">palmell amunt</text><text x="210" y="290" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="15" fill="var(--red)">atrapa'l de dalt</text>`;
+  s+=big(150,378,n);}
+ if(k==='complex'){const j=juggle(lt,.5,6,[[[0,'R'],[3,'L']],[[1,'L'],[4,'R']],[[2,'R'],[5,'L']]],2.5);
+  s+=Z(fig(150,0,{hands:j.hands})+j.s);
+  s+=head('Cascada amb 3');s+=note('dreta, esquerra, dreta…');}
+ if(k==='final'){s=floor+fin(lt,p=>scarf(124+p*24,GROUND-136,10*Math.sin(lt*6),.8,COL[0])+scarf(176-p*24,GROUND-136,-10*Math.sin(lt*6),.8,COL[1])+scarf(150,GROUND-160-6*Math.sin(lt*4),lt*90,.8,COL[2]));}
+ sv.innerHTML=s}
+
+const track=document.getElementById('track');
+track.innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="Pas ${i+1}: ${s.c}"><b>${i+1}</b>${s.c}<i></i></button>`).join('');
+const bars=[...track.querySelectorAll('i')],btns=[...track.children];
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Continua',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Pausa';
+let t0=performance.now(),paused=false,pt=0,cur=-1;
+const now=()=>paused?pt:((performance.now()-t0)/1000)%T;
+function setCap(i){if(i===cur)return;cur=i;document.getElementById('st').textContent=`Pas ${i+1} de ${S.length}`;document.getElementById('ti').textContent=S[i].t;document.getElementById('tx').textContent=S[i].x;btns.forEach((b,j)=>{b.setAttribute('aria-current',j===i);b.classList.toggle('done',j<i)})}
+function frame(){const t=now();let i=S.length-1;for(let j=0;j<S.length;j++){if(t<starts[j]+S[j].d){i=j;break}}setCap(i);const lt=t-starts[i];draw(S[i].k,lt);bars.forEach((b,j)=>{if(j===i)b.style.width=(lt/S[i].d*100)+'%';else b.style.width=''});requestAnimationFrame(frame)}
+track.onclick=e=>{const b=e.target.closest('button');if(!b)return;const st=starts[+b.dataset.i];if(paused){pt=st}else{t0=performance.now()-st*1000}};
+const pp=document.getElementById('pp');pp.innerHTML=PAUSE;pp.onclick=()=>{if(paused){t0=performance.now()-pt*1000;paused=false;pp.innerHTML=PAUSE}else{pt=now();paused=true;pp.innerHTML=PLAY}};
+document.getElementById('rs').onclick=()=>{t0=performance.now();if(paused){pt=0}};
+frame();
+}
+</script>
+</body></html>
